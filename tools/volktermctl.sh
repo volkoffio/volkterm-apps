@@ -9,5 +9,4 @@ curl -fsSL -o "$file" "https://github.com/volkoffio/volkterm/releases/download/v
 echo "$sum  $file" | sha256sum -c -
 tar -xzf "$file" -C "$1"
 tool=$(find "$1" -name volktermctl -type f | head -1)
-"$tool" --version
 echo "VOLKTERMCTL=$tool" >> "${GITHUB_ENV:-/dev/stdout}"
