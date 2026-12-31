@@ -1,6 +1,6 @@
 # SMM Radar's data
 
-The action `posts` gives the best new posts. The table `posts` has all of them:
+The action `posts` gives the best new posts, `mark` sets the state of one by its address. The table `posts` has all of them:
 
 - `source`, `url` (one row for each), `title`, `text`, `author`, `place`; `at` and `found` in milliseconds; `phrase`, what it was found by.
 - `score` 0 to 10 and `why`, by the agent; `score` is null until it was read.

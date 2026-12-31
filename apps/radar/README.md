@@ -25,8 +25,9 @@ Your phrases go to the sites it searches. What you promote and the posts found g
 
 ## For pipelines and other apps
 
-`volktermctl app call io.volkoff.radar/posts --input limit=5` gives the best new posts as text. `volktermctl mcp --app io.volkoff.radar` gives an agent the same and the app's database, after you agree.
+`volktermctl app call io.volkoff.radar/posts --input limit=5` gives the best new posts as text, `radar/mark --input url=… --input state=answered` marks one. `volktermctl mcp --app io.volkoff.radar` gives an agent the same and the app's database, after you agree.
 
 ## Versions
 
+- **1.1.0**: an agent or a pipeline can mark a post answered or dismissed.
 - **1.0.1**: named SMM Radar; starts with your own setup.
