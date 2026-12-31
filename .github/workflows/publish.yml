@@ -1,0 +1,29 @@
+name: Publish the catalog
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: catalog
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: tools/volktermctl.sh "$RUNNER_TEMP/volkterm"
+      - run: python3 tools/catalog.py build "$RUNNER_TEMP/catalog"
+      - name: Commit it to the catalog branch
+        run: |
+          git config user.name volkterm-apps
+          git config user.email volkterm-apps@users.noreply.github.com
+          git switch catalog || git switch --orphan catalog
+          git rm -rfq --ignore-unmatch .
+          cp -R "$RUNNER_TEMP/catalog/." .
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -qm "Catalog of $GITHUB_SHA"
+          git push origin catalog

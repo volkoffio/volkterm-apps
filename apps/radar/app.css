@@ -1,0 +1,39 @@
+:root {
+  --fg: #d4d4d4;
+  --bg: #1e1e1e;
+  --accent: #3f83d6;
+  --muted: color-mix(in srgb, var(--fg) 62%, var(--bg));
+  --line: color-mix(in srgb, var(--fg) 16%, var(--bg));
+  --card: color-mix(in srgb, var(--fg) 6%, var(--bg));
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--fg); font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0 auto; max-width: 860px; padding: 12px 16px 24px; }
+button, input, textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; }
+textarea { width: 100%; resize: vertical; padding: 6px 8px; }
+input[type="number"] { width: 70px; }
+button { cursor: pointer; white-space: nowrap; }
+button:hover { background: var(--line); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: color-mix(in srgb, var(--accent) 32%, var(--bg)); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+header, .row, .top, nav, .boxes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+h1 { flex: 1; margin: 0; font-size: 15px; }
+h2 { margin: 0; font-size: 13.5px; overflow-wrap: anywhere; }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 12px; }
+nav { gap: 4px; margin: 12px 0; }
+nav button { border-color: transparent; color: var(--muted); }
+nav button.on { background: var(--line); color: var(--fg); }
+article { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.score { min-width: 26px; padding: 0 6px; border-radius: 9px; background: var(--line); text-align: center; font-weight: 600; }
+.score.high { background: #2f7d3c; color: #fff; }
+.source { font-weight: 600; }
+.text { color: var(--muted); white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.why { padding-left: 8px; border-left: 2px solid var(--accent); }
+.draft { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.start { margin-top: 12px; }
+.note { margin-bottom: 8px; padding: 6px 10px; border: 1px solid #b98216; border-radius: 6px; overflow-wrap: anywhere; }
+section { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+.boxes label { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; }
+.mistake { position: sticky; top: 8px; z-index: 1; margin-top: 8px; background: var(--bg); }

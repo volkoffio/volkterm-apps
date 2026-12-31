@@ -1,0 +1,31 @@
+{
+  "id": "io.volkoff.radar",
+  "name": { "en": "SMM Radar", "ru": "SMM-радар" },
+  "version": "1.0.1",
+  "volkterm": "1.5.42",
+  "author": { "name": "Volkoff", "url": "https://github.com/volkoffio" },
+  "description": {
+    "en": "Watches the internet for people asking about your key phrases and shows the posts worth a reply.",
+    "ru": "Следит, где в интернете спрашивают о ваших ключевых фразах, и показывает посты, под которыми стоит ответить."
+  },
+  "guide": "DATA.md",
+  "icon": "icon.png",
+  "symbol": "dot.radiowaves.left.and.right",
+  "background": "background.html",
+  "jobs": { "check": { "every": "30m" }, "digest": { "at": "09:00" } },
+  "actions": {
+    "posts": {
+      "title": { "en": "The posts worth a reply", "ru": "Посты, под которыми стоит ответить" },
+      "input": { "limit": "number?" },
+      "output": { "count": "number", "text": "string" }
+    }
+  },
+  "data": { "main": "global", "store": "global" },
+  "permissions": {
+    "links": true,
+    "notifications": true,
+    "agent": true,
+    "network": ["hn.algolia.com", "api.stackexchange.com", "api.github.com", "api.bsky.app", "habr.com", "lemmy.world", "t.me", "www.google.com", "api.telegram.org"]
+  },
+  "keys": { "telegram": { "title": { "en": "Telegram bot token", "ru": "Токен бота Telegram" }, "host": "api.telegram.org" } }
+}
