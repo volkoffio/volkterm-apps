@@ -1,0 +1,24 @@
+{
+ "apps": [
+  {
+   "id": "io.volkoff.radar",
+   "name": {
+    "en": "SMM Radar",
+    "ru": "SMM-радар"
+   },
+   "description": {
+    "en": "Watches the internet for people asking about your key phrases and shows the posts worth a reply.",
+    "ru": "Следит, где в интернете спрашивают о ваших ключевых фразах, и показывает посты, под которыми стоит ответить."
+   },
+   "author": {
+    "name": "Volkoff",
+    "url": "https://github.com/volkoffio"
+   },
+   "version": "1.0.1",
+   "volkterm": "1.5.42",
+   "repository": "volkoffio/volkterm-apps",
+   "path": "apps/radar",
+   "commit": "2884560d9d62ac2b3341b9a884faef3cc6bc3250"
+  }
+ ]
+}
