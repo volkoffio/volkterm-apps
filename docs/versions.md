@@ -16,12 +16,12 @@ Every published change raises it. The check here refuses a new commit with the o
 
 VolkTerm looks once a day and when the apps panel opens. It shows the new version and an Update button. It never updates by itself.
 
-- **An app from the catalog** moves to the commit listed here, after your pull request is merged. Pushing to your own repository changes nothing for them.
+- **An app from the catalog** moves to the commit listed here, after your pull request is merged; GitHub may serve the old list for a few minutes more. Pushing to your own repository changes nothing for them.
 - **An app installed by address** moves to the last commit that touched its folder on that branch. Commits elsewhere in the repository are not new versions. An address with a commit in place of a branch never moves.
 
 If the new version may do more, or its author changed, VolkTerm asks the person again and marks what is new. If they say no, the old version stays.
 
-The files are replaced whole. Databases, the store, files, keys and the name the person gave the app stay.
+The files are replaced whole. Databases, the store, files, keys and the name the person gave the app stay. A job that runs at that moment starts over in the new version, so a job must be safe to repeat.
 
 ## A newer VolkTerm
 
