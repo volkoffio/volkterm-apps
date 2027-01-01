@@ -1,6 +1,46 @@
 {
  "apps": [
   {
+   "id": "io.volkoff.dictation",
+   "name": {
+    "en": "Dictation",
+    "ru": "Диктовка"
+   },
+   "description": {
+    "en": "Turns speech into text on this computer, without the internet, and puts it into a terminal for your agent.",
+    "ru": "Превращает речь в текст на этом компьютере, без интернета, и вставляет его в терминал вашему агенту."
+   },
+   "author": {
+    "name": "Volkoff",
+    "url": "https://github.com/volkoffio"
+   },
+   "version": "1.0.0",
+   "volkterm": "1.5.44",
+   "repository": "volkoffio/volkterm-apps",
+   "path": "apps/dictation",
+   "commit": "291ebe7791c8adbcab0c4127d4484fe363451b44"
+  },
+  {
+   "id": "io.volkoff.localmodels",
+   "name": {
+    "en": "Local Models",
+    "ru": "Локальные модели"
+   },
+   "description": {
+    "en": "Runs models from Hugging Face on this computer: talk to one, or let Claude Code and Codex work on it.",
+    "ru": "Запускает модели с Hugging Face на вашем компьютере: с моделью можно поговорить или дать на ней поработать Claude Code и Codex."
+   },
+   "author": {
+    "name": "Volkoff",
+    "url": "https://github.com/volkoffio"
+   },
+   "version": "1.0.0",
+   "volkterm": "1.5.44",
+   "repository": "volkoffio/volkterm-apps",
+   "path": "apps/localmodels",
+   "commit": "a9647ced28aeec4942cddf0e71154a06601fcc7f"
+  },
+  {
    "id": "io.volkoff.radar",
    "name": {
     "en": "SMM Radar",
