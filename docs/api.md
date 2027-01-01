@@ -107,6 +107,12 @@ await volkterm.sessions.select(id);
 
 The person sees the folder, the agent and the message, and agrees or not. `list()`, `agents()`, `programs()` and `models(agent)` say what there is; `conversation(id)` reads what was written in a terminal this app opened, with the `conversations` permission.
 
+`type(id, text)` types a text into a terminal as one line, with the `typing` permission; a line end becomes a space, and Enter is the person's.
+
+## Microphone
+
+With the `microphone` permission the tile's page has the browser's own `navigator.mediaDevices.getUserMedia({ audio: true })`. The person agrees when they install the app, and macOS asks once for VolkTerm itself. A job's page hears nothing, and there is no camera. Stop the tracks as soon as you are done: the system shows that the microphone is in use.
+
 ## Programs and services
 
 ```ts

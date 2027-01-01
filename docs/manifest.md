@@ -52,6 +52,8 @@ The person reads all of this before the app is installed, and again when a new v
 | `agent` | `volkterm.agent.ask`: questions to the person's own Claude Code, without tools, on their subscription |
 | `sessions` | `volkterm.sessions`: the terminals' names and folders, and opening a new one after asking |
 | `conversations` | What was written in the terminals this app opened; needs `sessions` |
+| `typing` | `volkterm.sessions.type`: one line typed into a terminal, without Enter; needs `sessions`. From VolkTerm 1.5.44 |
+| `microphone` | `navigator.mediaDevices.getUserMedia({ audio: true })` in the tile, not in a job. From VolkTerm 1.5.44 |
 
 Databases, the store and files in the app's own folder need no permission.
 

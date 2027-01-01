@@ -1,0 +1,20 @@
+{
+  "id": "io.volkoff.dictation",
+  "name": { "en": "Dictation", "ru": "Диктовка" },
+  "version": "1.0.0",
+  "author": { "name": "Volkoff", "url": "https://github.com/volkoffio" },
+  "description": {
+    "en": "Turns speech into text on this computer, without the internet, and puts it into a terminal for your agent.",
+    "ru": "Превращает речь в текст на этом компьютере, без интернета, и вставляет его в терминал вашему агенту."
+  },
+  "icon": "icon.png",
+  "page": "index.html",
+  "volkterm": "1.5.44",
+  "data": { "store": "global" },
+  "permissions": {
+    "microphone": true,
+    "sessions": true,
+    "typing": true,
+    "network": ["huggingface.co", "*.hf.co"]
+  }
+}
