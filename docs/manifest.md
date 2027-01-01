@@ -95,6 +95,21 @@ The page can run this program and no other. `run` is the program and each argume
 
 Programs in Docker, which the person must have. VolkTerm takes from the compose file only what it knows; `app check` names the rest. Use this only when a page cannot do the work: many people have no Docker.
 
+### A program that stays up
+
+```json
+"programs": {
+  "engine": {
+    "title": "The engine",
+    "run": ["{{downloads}}/engine/server", "--host", "127.0.0.1", "--port", "{{port}}"],
+    "env": { "API_KEY": "{{token}}" },
+    "ready": "/health"
+  }
+}
+```
+
+A server on this computer without Docker, since VolkTerm 1.5.44. VolkTerm chooses the port and a secret `{{token}}`, keeps both, and sends the token with every request as `Authorization: Bearer`; the token goes into `env` only. `ready` is the path that answers once the program can work. It starts with the first request and ends with VolkTerm. `windows` is the list for Windows. `{{downloads}}` is the folder of `volkterm.downloads`, also in `commands`.
+
 ## Data
 
 ```json

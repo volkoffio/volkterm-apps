@@ -65,6 +65,18 @@ if (!(await project.path())) await project.ask();
 
 `files` is the app's own folder. `folder(name)` is one of `folders` in `app.json` and has the same calls.
 
+### Large files
+
+```ts
+await volkterm.downloads.get('https://example.com/model.bin', 'model.bin', {
+  sha256: '…',
+  onProgress: ({ received, total }) => { bar.max = total; bar.value = received; },
+  signal: stop.signal,
+});
+```
+
+Since VolkTerm 1.5.44. The site is one of `permissions.network`, and so is every site it redirects to. The download goes on when the page closes: ask for it again to follow it. A stopped one continues where it was, `discard(path)` drops what came. The folder is one for all workspaces, is removed with the app and is in no copy of its data, so keep there only what can be fetched again. It has the calls of `files` too; `path()` is where it is.
+
 ## Notifications
 
 ```ts
@@ -105,6 +117,15 @@ const answer = await volkterm.service('api').fetch('/find?q=tea');
 ```
 
 A program goes on when the page closes; `volkterm.commands.list()` and `.follow(id)` find it again.
+
+One of `programs` in `app.json` stays up and answers requests, as they are written with `onText`:
+
+```ts
+const engine = volkterm.program('engine');
+await engine.fetch('/v1/chat', { method: 'POST', body, onText: (text) => show(text), signal: stop.signal });
+```
+
+It starts by itself; `state()`, `start()`, `stop()` and `log()` are there for a settings page. When it serves a language model with the API of Anthropic or OpenAI, `volkterm.sessions.start({ agent: 'claude', model, program: 'engine', context: 65536 })` starts Claude Code or Codex on it.
 
 ## Background
 

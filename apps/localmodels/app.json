@@ -1,0 +1,51 @@
+{
+  "id": "io.volkoff.localmodels",
+  "name": { "en": "Local Models", "ru": "Локальные модели" },
+  "version": "1.0.0",
+  "volkterm": "1.5.44",
+  "author": { "name": "Volkoff", "url": "https://github.com/volkoffio" },
+  "description": {
+    "en": "Runs models from Hugging Face on this computer: talk to one, or let Claude Code and Codex work on it.",
+    "ru": "Запускает модели с Hugging Face на вашем компьютере: с моделью можно поговорить или дать на ней поработать Claude Code и Codex."
+  },
+  "icon": "icon.png",
+  "symbol": "cpu",
+  "background": "background.html",
+  "actions": {
+    "ask": {
+      "title": { "en": "Ask a model on this computer", "ru": "Спросить модель на этом компьютере" },
+      "input": { "prompt": "string", "model": "string?" },
+      "output": { "text": "string", "model": "string" }
+    }
+  },
+  "data": { "main": "global", "store": "global", "files": "global" },
+  "permissions": {
+    "links": true,
+    "sessions": true,
+    "network": ["huggingface.co", "*.hf.co", "github.com", "release-assets.githubusercontent.com"]
+  },
+  "folders": { "project": { "title": { "en": "The project for the agent", "ru": "Проект для агента" } } },
+  "commands": {
+    "system": {
+      "title": { "en": "See the system and its memory", "ru": "Узнать систему и память" },
+      "run": ["sh", "{{app}}/system.sh", "{{downloads}}"],
+      "windows": ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{{app}}\\system.ps1", "{{downloads}}"],
+      "timeout": "60s"
+    },
+    "unpack": {
+      "title": { "en": "Unpack the engine", "ru": "Распаковать движок" },
+      "run": ["tar", "-xf", "{{downloads}}/engine.archive", "-C", "{{downloads}}/engine", "--strip-components=1"],
+      "windows": ["C:\\Windows\\System32\\tar.exe", "-xf", "{{downloads}}\\engine.archive", "-C", "{{downloads}}\\engine"],
+      "timeout": "5m"
+    }
+  },
+  "programs": {
+    "engine": {
+      "title": { "en": "The engine, llama.cpp", "ru": "Движок llama.cpp" },
+      "run": ["{{downloads}}/engine/llama-server", "--host", "127.0.0.1", "--port", "{{port}}", "--models-preset", "{{downloads}}/models.ini", "--models-max", "1", "--no-ui", "--offline"],
+      "windows": ["{{downloads}}\\engine\\llama-server.exe", "--host", "127.0.0.1", "--port", "{{port}}", "--models-preset", "{{downloads}}\\models.ini", "--models-max", "1", "--no-ui", "--offline"],
+      "env": { "LLAMA_API_KEY": "{{token}}" },
+      "ready": "/health"
+    }
+  }
+}

@@ -242,7 +242,8 @@ def summary(manifest, repository, path, commit, old, folder):
     lines += rows("Sites", permissions.get("network") or [])
     lines += rows("Keys", manifest.get("keys") or {})
     lines += rows("Folders", [f"{key}: {value.get('path', 'chosen by the person')}, {value.get('access', 'read')}" for key, value in (manifest.get("folders") or {}).items()])
-    lines += rows("Programs", [" ".join(value["run"]) for value in (manifest.get("commands") or {}).values()])
+    for title, key in (("Programs", "commands"), ("Programs that stay up", "programs")):
+        lines += rows(title, [" ".join(line) for value in (manifest.get(key) or {}).values() for line in (value["run"], value.get("windows")) if line])
     lines += rows("Docker", [manifest["services"]["compose"]] if manifest.get("services") else [])
     lines += rows("Opens the site", [manifest["site"]] if manifest.get("site") else [])
     files = sorted(((one.stat().st_size, one.relative_to(folder).as_posix()) for one in folder.rglob("*") if one.is_file()), reverse=True)
